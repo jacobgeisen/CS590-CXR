@@ -1,0 +1,14 @@
+data/nih/images/
+data/nih/*.zip
+data/nih/*.tar.gz
+cxr_env/
+__pycache__/
+*.safetensors
+*.pt
+data/nih/images/
+data/nih/*.zip
+data/nih/*.tar.gz
+cxr_env/
+__pycache__/
+*.safetensors
+*.pt
