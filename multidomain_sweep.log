@@ -1,0 +1,52 @@
+nohup: ignoring input
+================================================================================
+INITIALIZING TEST SETS (CHEXPERT VALID, CHEXPERT 20K, NIH 20K, PADCHEST 20K)
+================================================================================
+
+Evaluating Zero-Shot Pretrained CheXpert Baseline...
+[Zero-Shot | N=0/dom] AUROC (CheX_V=0.8284, CheX_20k=0.8940, NIH=0.7369, PC=0.8346) -> Mean_20k=0.8218 | Mean_BAcc_20k=0.7687
+
+================================================================================
+JOINT 3-DOMAIN ADAPTATION | N = 500 PER DOMAIN (TOTAL = 1,500)
+================================================================================
+[Joint_Linear_Probe | N=500/dom] AUROC (CheX_V=0.8317, CheX_20k=0.8911, NIH=0.7445, PC=0.8396) -> Mean_20k=0.8251 | Mean_BAcc_20k=0.7704
+[Joint_WarmLP+LoRA | N=500/dom] AUROC (CheX_V=0.8289, CheX_20k=0.8941, NIH=0.7371, PC=0.8346) -> Mean_20k=0.8220 | Mean_BAcc_20k=0.7687
+
+================================================================================
+JOINT 3-DOMAIN ADAPTATION | N = 1,000 PER DOMAIN (TOTAL = 3,000)
+================================================================================
+[Joint_Linear_Probe | N=1000/dom] AUROC (CheX_V=0.8183, CheX_20k=0.8777, NIH=0.7572, PC=0.8504) -> Mean_20k=0.8284 | Mean_BAcc_20k=0.7702
+[Joint_WarmLP+LoRA | N=1000/dom] AUROC (CheX_V=0.8298, CheX_20k=0.8948, NIH=0.7387, PC=0.8346) -> Mean_20k=0.8227 | Mean_BAcc_20k=0.7688
+
+================================================================================
+JOINT 3-DOMAIN ADAPTATION | N = 2,500 PER DOMAIN (TOTAL = 7,500)
+================================================================================
+[Joint_Linear_Probe | N=2500/dom] AUROC (CheX_V=0.8276, CheX_20k=0.8817, NIH=0.7604, PC=0.8520) -> Mean_20k=0.8314 | Mean_BAcc_20k=0.7719
+[Joint_WarmLP+LoRA | N=2500/dom] AUROC (CheX_V=0.8289, CheX_20k=0.8941, NIH=0.7371, PC=0.8346) -> Mean_20k=0.8219 | Mean_BAcc_20k=0.7686
+
+================================================================================
+JOINT 3-DOMAIN ADAPTATION | N = 5,000 PER DOMAIN (TOTAL = 15,000)
+================================================================================
+[Joint_Linear_Probe | N=5000/dom] AUROC (CheX_V=0.8339, CheX_20k=0.8831, NIH=0.7747, PC=0.8558) -> Mean_20k=0.8379 | Mean_BAcc_20k=0.7758
+[Joint_WarmLP+LoRA | N=5000/dom] AUROC (CheX_V=0.8290, CheX_20k=0.8946, NIH=0.7390, PC=0.8340) -> Mean_20k=0.8225 | Mean_BAcc_20k=0.7685
+
+================================================================================
+JOINT 3-DOMAIN ADAPTATION | N = 10,000 PER DOMAIN (TOTAL = 30,000)
+================================================================================
+[Joint_Linear_Probe | N=10000/dom] AUROC (CheX_V=0.8360, CheX_20k=0.8868, NIH=0.7752, PC=0.8586) -> Mean_20k=0.8402 | Mean_BAcc_20k=0.7780
+[Joint_WarmLP+LoRA | N=10000/dom] AUROC (CheX_V=0.8322, CheX_20k=0.8970, NIH=0.7513, PC=0.8450) -> Mean_20k=0.8311 | Mean_BAcc_20k=0.7746
+
+================================================================================
+JOINT 3-DOMAIN ADAPTATION | N = 25,000 PER DOMAIN (TOTAL = 75,000)
+================================================================================
+[Joint_Linear_Probe | N=25000/dom] AUROC (CheX_V=0.8447, CheX_20k=0.8907, NIH=0.7826, PC=0.8627) -> Mean_20k=0.8453 | Mean_BAcc_20k=0.7817
+[Joint_WarmLP+LoRA | N=25000/dom] AUROC (CheX_V=0.8377, CheX_20k=0.8959, NIH=0.7654, PC=0.8567) -> Mean_20k=0.8393 | Mean_BAcc_20k=0.7796
+
+================================================================================
+JOINT 3-DOMAIN ADAPTATION | N = 50,000 PER DOMAIN (TOTAL = 150,000)
+================================================================================
+[Joint_Linear_Probe | N=50000/dom] AUROC (CheX_V=0.8475, CheX_20k=0.8929, NIH=0.7858, PC=0.8661) -> Mean_20k=0.8482 | Mean_BAcc_20k=0.7837
+[Joint_WarmLP+LoRA | N=50000/dom] AUROC (CheX_V=0.8371, CheX_20k=0.8954, NIH=0.7735, PC=0.8616) -> Mean_20k=0.8435 | Mean_BAcc_20k=0.7847
+
+Completed full multi-domain joint sweep in 411.9 mins.
+Results saved to: /home/ubuntu/cxr_project/experiments/multidomain_joint_sweep/multidomain_joint_results.csv

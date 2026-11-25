@@ -1,14 +1,23 @@
-data/nih/images/
-data/nih/*.zip
-data/nih/*.tar.gz
-cxr_env/
-__pycache__/
-*.safetensors
+# Raw medical image datasets & large split CSVs
+data/
+*.jpg
+*.jpeg
+*.png
+*adapt_split*.csv
+*test_split*.csv
+*holdout*.csv
+
+# Keep presentation figures even though *.png is ignored above
+!*.png
+!figures/*.png
+
+# Heavy PyTorch model weights & virtual environments
 *.pt
-data/nih/images/
-data/nih/*.zip
-data/nih/*.tar.gz
-cxr_env/
-__pycache__/
+*.pth
+*.ckpt
 *.safetensors
-*.pt
+cxr_env/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

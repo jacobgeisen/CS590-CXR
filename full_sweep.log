@@ -1,0 +1,264 @@
+nohup: ignoring input
+================================================================================
+INITIALIZING TEST SETS (CHEXPERT VALID, NIH 20K, PADCHEST 20K)
+================================================================================
+  Loaded CheXpert   Test Set:    202 frontal scans
+  Loaded NIH        Test Set: 20,004 frontal scans
+  Loaded PadChest   Test Set: 19,706 frontal scans
+
+================================================================================
+EVALUATING PRETRAINED ZERO-SHOT BASELINE (CHEXPERT WEIGHTS)
+================================================================================
+Downloading weights...
+If this fails you can run `wget https://github.com/mlmed/torchxrayvision/releases/download/v1/chex-densenet121-d121-tw-lr001-rot45-tr15-sc15-seed0-best.pt -O /home/ubuntu/.torchxrayvision/models_data/chex-densenet121-d121-tw-lr001-rot45-tr15-sc15-seed0-best.pt`
+[█.................................................][███...............................................][█████.............................................][███████...........................................][█████████.........................................][███████████.......................................][████████████......................................][██████████████....................................][████████████████..................................][██████████████████................................][████████████████████..............................][██████████████████████............................][████████████████████████..........................][█████████████████████████.........................][███████████████████████████.......................][█████████████████████████████.....................][███████████████████████████████...................][█████████████████████████████████.................][███████████████████████████████████...............][████████████████████████████████████..............][██████████████████████████████████████............][████████████████████████████████████████..........][██████████████████████████████████████████........][████████████████████████████████████████████......][██████████████████████████████████████████████....][████████████████████████████████████████████████..][█████████████████████████████████████████████████.][██████████████████████████████████████████████████]
+  Zero-Shot -> CheXpert   | Macro AUROC: 0.8284 | Macro BAcc: 0.7746
+  Zero-Shot -> NIH        | Macro AUROC: 0.7369 | Macro BAcc: 0.6930
+  Zero-Shot -> PadChest   | Macro AUROC: 0.8346 | Macro BAcc: 0.7823
+
+================================================================================
+ADAPTING ON NIH | COHORT SIZE N = 500
+================================================================================
+--- [1/2] Linear Probing (NIH, N=500) ---
+  LP (NIH N=  500) -> Eval CheXpert | AUROC: 0.6629 (Δ: -0.1655) | BAcc: 0.6621
+  LP (NIH N=  500) -> Eval NIH      | AUROC: 0.6720 (Δ: -0.0649) | BAcc: 0.6548
+  LP (NIH N=  500) -> Eval PadChest | AUROC: 0.7315 (Δ: -0.1031) | BAcc: 0.6959
+
+--- [2/2] LoRA Adaptation (NIH, N=500) ---
+  LoRA (NIH N=  500) -> Eval CheXpert | AUROC: 0.8288 (Δ: +0.0004) | BAcc: 0.7740
+  LoRA (NIH N=  500) -> Eval NIH      | AUROC: 0.7371 (Δ: +0.0002) | BAcc: 0.6932
+  LoRA (NIH N=  500) -> Eval PadChest | AUROC: 0.8348 (Δ: +0.0002) | BAcc: 0.7822
+
+[Completed NIH N=500 in 6.4 min | Total elapsed: 9.4 min]
+
+================================================================================
+ADAPTING ON NIH | COHORT SIZE N = 1000
+================================================================================
+--- [1/2] Linear Probing (NIH, N=1000) ---
+  LP (NIH N= 1000) -> Eval CheXpert | AUROC: 0.7120 (Δ: -0.1164) | BAcc: 0.7118
+  LP (NIH N= 1000) -> Eval NIH      | AUROC: 0.7010 (Δ: -0.0360) | BAcc: 0.6703
+  LP (NIH N= 1000) -> Eval PadChest | AUROC: 0.7464 (Δ: -0.0882) | BAcc: 0.7135
+
+--- [2/2] LoRA Adaptation (NIH, N=1000) ---
+  LoRA (NIH N= 1000) -> Eval CheXpert | AUROC: 0.8284 (Δ: -0.0000) | BAcc: 0.7740
+  LoRA (NIH N= 1000) -> Eval NIH      | AUROC: 0.7369 (Δ: +0.0000) | BAcc: 0.6929
+  LoRA (NIH N= 1000) -> Eval PadChest | AUROC: 0.8347 (Δ: +0.0000) | BAcc: 0.7822
+
+[Completed NIH N=1000 in 6.5 min | Total elapsed: 15.9 min]
+
+================================================================================
+ADAPTING ON NIH | COHORT SIZE N = 2500
+================================================================================
+--- [1/2] Linear Probing (NIH, N=2500) ---
+  LP (NIH N= 2500) -> Eval CheXpert | AUROC: 0.7712 (Δ: -0.0572) | BAcc: 0.7399
+  LP (NIH N= 2500) -> Eval NIH      | AUROC: 0.7699 (Δ: +0.0330) | BAcc: 0.7148
+  LP (NIH N= 2500) -> Eval PadChest | AUROC: 0.8242 (Δ: -0.0105) | BAcc: 0.7687
+
+--- [2/2] LoRA Adaptation (NIH, N=2500) ---
+  LoRA (NIH N= 2500) -> Eval CheXpert | AUROC: 0.8284 (Δ: +0.0000) | BAcc: 0.7740
+  LoRA (NIH N= 2500) -> Eval NIH      | AUROC: 0.7370 (Δ: +0.0001) | BAcc: 0.6930
+  LoRA (NIH N= 2500) -> Eval PadChest | AUROC: 0.8347 (Δ: +0.0001) | BAcc: 0.7823
+
+[Completed NIH N=2500 in 10.1 min | Total elapsed: 26.0 min]
+
+================================================================================
+ADAPTING ON NIH | COHORT SIZE N = 5000
+================================================================================
+--- [1/2] Linear Probing (NIH, N=5000) ---
+  LP (NIH N= 5000) -> Eval CheXpert | AUROC: 0.7725 (Δ: -0.0559) | BAcc: 0.7367
+  LP (NIH N= 5000) -> Eval NIH      | AUROC: 0.7757 (Δ: +0.0388) | BAcc: 0.7186
+  LP (NIH N= 5000) -> Eval PadChest | AUROC: 0.8274 (Δ: -0.0072) | BAcc: 0.7705
+
+--- [2/2] LoRA Adaptation (NIH, N=5000) ---
+  LoRA (NIH N= 5000) -> Eval CheXpert | AUROC: 0.8269 (Δ: -0.0014) | BAcc: 0.7681
+  LoRA (NIH N= 5000) -> Eval NIH      | AUROC: 0.7424 (Δ: +0.0055) | BAcc: 0.6947
+  LoRA (NIH N= 5000) -> Eval PadChest | AUROC: 0.8317 (Δ: -0.0030) | BAcc: 0.7762
+
+[Completed NIH N=5000 in 16.7 min | Total elapsed: 42.7 min]
+
+================================================================================
+ADAPTING ON NIH | COHORT SIZE N = 10000
+================================================================================
+--- [1/2] Linear Probing (NIH, N=10000) ---
+  LP (NIH N=10000) -> Eval CheXpert | AUROC: 0.7756 (Δ: -0.0528) | BAcc: 0.7370
+  LP (NIH N=10000) -> Eval NIH      | AUROC: 0.7800 (Δ: +0.0431) | BAcc: 0.7226
+  LP (NIH N=10000) -> Eval PadChest | AUROC: 0.8346 (Δ: -0.0001) | BAcc: 0.7782
+
+--- [2/2] LoRA Adaptation (NIH, N=10000) ---
+  LoRA (NIH N=10000) -> Eval CheXpert | AUROC: 0.8235 (Δ: -0.0049) | BAcc: 0.7680
+  LoRA (NIH N=10000) -> Eval NIH      | AUROC: 0.7505 (Δ: +0.0136) | BAcc: 0.6995
+  LoRA (NIH N=10000) -> Eval PadChest | AUROC: 0.8320 (Δ: -0.0026) | BAcc: 0.7771
+
+[Completed NIH N=10000 in 25.6 min | Total elapsed: 68.3 min]
+
+================================================================================
+ADAPTING ON NIH | COHORT SIZE N = 25000
+================================================================================
+--- [1/2] Linear Probing (NIH, N=25000) ---
+  LP (NIH N=25000) -> Eval CheXpert | AUROC: 0.7697 (Δ: -0.0587) | BAcc: 0.7306
+  LP (NIH N=25000) -> Eval NIH      | AUROC: 0.7898 (Δ: +0.0529) | BAcc: 0.7275
+  LP (NIH N=25000) -> Eval PadChest | AUROC: 0.8264 (Δ: -0.0082) | BAcc: 0.7683
+
+--- [2/2] LoRA Adaptation (NIH, N=25000) ---
+  LoRA (NIH N=25000) -> Eval CheXpert | AUROC: 0.8248 (Δ: -0.0035) | BAcc: 0.7710
+  LoRA (NIH N=25000) -> Eval NIH      | AUROC: 0.7532 (Δ: +0.0163) | BAcc: 0.6977
+  LoRA (NIH N=25000) -> Eval PadChest | AUROC: 0.8246 (Δ: -0.0100) | BAcc: 0.7656
+
+[Completed NIH N=25000 in 64.0 min | Total elapsed: 132.3 min]
+
+================================================================================
+ADAPTING ON NIH | COHORT SIZE N = 50000
+================================================================================
+--- [1/2] Linear Probing (NIH, N=50000) ---
+  LP (NIH N=50000) -> Eval CheXpert | AUROC: 0.7658 (Δ: -0.0626) | BAcc: 0.7297
+  LP (NIH N=50000) -> Eval NIH      | AUROC: 0.7922 (Δ: +0.0553) | BAcc: 0.7291
+  LP (NIH N=50000) -> Eval PadChest | AUROC: 0.8264 (Δ: -0.0083) | BAcc: 0.7679
+
+--- [2/2] LoRA Adaptation (NIH, N=50000) ---
+  LoRA (NIH N=50000) -> Eval CheXpert | AUROC: 0.8197 (Δ: -0.0087) | BAcc: 0.7668
+  LoRA (NIH N=50000) -> Eval NIH      | AUROC: 0.7512 (Δ: +0.0143) | BAcc: 0.6941
+  LoRA (NIH N=50000) -> Eval PadChest | AUROC: 0.8190 (Δ: -0.0156) | BAcc: 0.7620
+
+[Completed NIH N=50000 in 121.2 min | Total elapsed: 253.5 min]
+
+================================================================================
+ADAPTING ON PADCHEST | COHORT SIZE N = 500
+================================================================================
+--- [1/2] Linear Probing (PadChest, N=500) ---
+  LP (PadChest N=  500) -> Eval CheXpert | AUROC: 0.7664 (Δ: -0.0620) | BAcc: 0.7268
+  LP (PadChest N=  500) -> Eval NIH      | AUROC: 0.7162 (Δ: -0.0207) | BAcc: 0.6728
+  LP (PadChest N=  500) -> Eval PadChest | AUROC: 0.8285 (Δ: -0.0061) | BAcc: 0.7667
+
+--- [2/2] LoRA Adaptation (PadChest, N=500) ---
+  LoRA (PadChest N=  500) -> Eval CheXpert | AUROC: 0.8283 (Δ: -0.0000) | BAcc: 0.7740
+  LoRA (PadChest N=  500) -> Eval NIH      | AUROC: 0.7369 (Δ: +0.0000) | BAcc: 0.6929
+  LoRA (PadChest N=  500) -> Eval PadChest | AUROC: 0.8347 (Δ: +0.0000) | BAcc: 0.7823
+
+[Completed PadChest N=500 in 5.2 min | Total elapsed: 258.7 min]
+
+================================================================================
+ADAPTING ON PADCHEST | COHORT SIZE N = 1000
+================================================================================
+--- [1/2] Linear Probing (PadChest, N=1000) ---
+  LP (PadChest N= 1000) -> Eval CheXpert | AUROC: 0.7777 (Δ: -0.0506) | BAcc: 0.7383
+  LP (PadChest N= 1000) -> Eval NIH      | AUROC: 0.7040 (Δ: -0.0329) | BAcc: 0.6633
+  LP (PadChest N= 1000) -> Eval PadChest | AUROC: 0.8340 (Δ: -0.0006) | BAcc: 0.7766
+
+--- [2/2] LoRA Adaptation (PadChest, N=1000) ---
+  LoRA (PadChest N= 1000) -> Eval CheXpert | AUROC: 0.8284 (Δ: +0.0000) | BAcc: 0.7746
+  LoRA (PadChest N= 1000) -> Eval NIH      | AUROC: 0.7369 (Δ: +0.0000) | BAcc: 0.6929
+  LoRA (PadChest N= 1000) -> Eval PadChest | AUROC: 0.8347 (Δ: +0.0001) | BAcc: 0.7822
+
+[Completed PadChest N=1000 in 5.5 min | Total elapsed: 264.2 min]
+
+================================================================================
+ADAPTING ON PADCHEST | COHORT SIZE N = 2500
+================================================================================
+--- [1/2] Linear Probing (PadChest, N=2500) ---
+  LP (PadChest N= 2500) -> Eval CheXpert | AUROC: 0.8145 (Δ: -0.0138) | BAcc: 0.7650
+  LP (PadChest N= 2500) -> Eval NIH      | AUROC: 0.7451 (Δ: +0.0082) | BAcc: 0.6975
+  LP (PadChest N= 2500) -> Eval PadChest | AUROC: 0.8493 (Δ: +0.0146) | BAcc: 0.7895
+
+--- [2/2] LoRA Adaptation (PadChest, N=2500) ---
+  LoRA (PadChest N= 2500) -> Eval CheXpert | AUROC: 0.8319 (Δ: +0.0035) | BAcc: 0.7769
+  LoRA (PadChest N= 2500) -> Eval NIH      | AUROC: 0.7361 (Δ: -0.0008) | BAcc: 0.6920
+  LoRA (PadChest N= 2500) -> Eval PadChest | AUROC: 0.8396 (Δ: +0.0050) | BAcc: 0.7851
+
+[Completed PadChest N=2500 in 7.7 min | Total elapsed: 271.9 min]
+
+================================================================================
+ADAPTING ON PADCHEST | COHORT SIZE N = 5000
+================================================================================
+--- [1/2] Linear Probing (PadChest, N=5000) ---
+  LP (PadChest N= 5000) -> Eval CheXpert | AUROC: 0.7937 (Δ: -0.0347) | BAcc: 0.7527
+  LP (PadChest N= 5000) -> Eval NIH      | AUROC: 0.7545 (Δ: +0.0176) | BAcc: 0.7032
+  LP (PadChest N= 5000) -> Eval PadChest | AUROC: 0.8542 (Δ: +0.0195) | BAcc: 0.7934
+
+--- [2/2] LoRA Adaptation (PadChest, N=5000) ---
+  LoRA (PadChest N= 5000) -> Eval CheXpert | AUROC: 0.8298 (Δ: +0.0014) | BAcc: 0.7688
+  LoRA (PadChest N= 5000) -> Eval NIH      | AUROC: 0.7349 (Δ: -0.0020) | BAcc: 0.6907
+  LoRA (PadChest N= 5000) -> Eval PadChest | AUROC: 0.8408 (Δ: +0.0061) | BAcc: 0.7876
+
+[Completed PadChest N=5000 in 10.3 min | Total elapsed: 282.2 min]
+
+================================================================================
+ADAPTING ON PADCHEST | COHORT SIZE N = 10000
+================================================================================
+--- [1/2] Linear Probing (PadChest, N=10000) ---
+  LP (PadChest N=10000) -> Eval CheXpert | AUROC: 0.8022 (Δ: -0.0262) | BAcc: 0.7562
+  LP (PadChest N=10000) -> Eval NIH      | AUROC: 0.7543 (Δ: +0.0174) | BAcc: 0.7029
+  LP (PadChest N=10000) -> Eval PadChest | AUROC: 0.8589 (Δ: +0.0242) | BAcc: 0.7981
+
+--- [2/2] LoRA Adaptation (PadChest, N=10000) ---
+  LoRA (PadChest N=10000) -> Eval CheXpert | AUROC: 0.8207 (Δ: -0.0077) | BAcc: 0.7661
+  LoRA (PadChest N=10000) -> Eval NIH      | AUROC: 0.7314 (Δ: -0.0055) | BAcc: 0.6883
+  LoRA (PadChest N=10000) -> Eval PadChest | AUROC: 0.8332 (Δ: -0.0014) | BAcc: 0.7816
+
+[Completed PadChest N=10000 in 15.3 min | Total elapsed: 297.5 min]
+
+================================================================================
+ADAPTING ON PADCHEST | COHORT SIZE N = 25000
+================================================================================
+--- [1/2] Linear Probing (PadChest, N=25000) ---
+  LP (PadChest N=25000) -> Eval CheXpert | AUROC: 0.8058 (Δ: -0.0225) | BAcc: 0.7605
+  LP (PadChest N=25000) -> Eval NIH      | AUROC: 0.7623 (Δ: +0.0254) | BAcc: 0.7082
+  LP (PadChest N=25000) -> Eval PadChest | AUROC: 0.8624 (Δ: +0.0278) | BAcc: 0.8005
+
+--- [2/2] LoRA Adaptation (PadChest, N=25000) ---
+  LoRA (PadChest N=25000) -> Eval CheXpert | AUROC: 0.8145 (Δ: -0.0139) | BAcc: 0.7638
+  LoRA (PadChest N=25000) -> Eval NIH      | AUROC: 0.7292 (Δ: -0.0077) | BAcc: 0.6838
+  LoRA (PadChest N=25000) -> Eval PadChest | AUROC: 0.8162 (Δ: -0.0184) | BAcc: 0.7639
+
+[Completed PadChest N=25000 in 30.7 min | Total elapsed: 328.1 min]
+
+================================================================================
+ADAPTING ON PADCHEST | COHORT SIZE N = 50000
+================================================================================
+--- [1/2] Linear Probing (PadChest, N=50000) ---
+  LP (PadChest N=50000) -> Eval CheXpert | AUROC: 0.8194 (Δ: -0.0090) | BAcc: 0.7592
+  LP (PadChest N=50000) -> Eval NIH      | AUROC: 0.7645 (Δ: +0.0276) | BAcc: 0.7089
+  LP (PadChest N=50000) -> Eval PadChest | AUROC: 0.8664 (Δ: +0.0317) | BAcc: 0.8049
+
+--- [2/2] LoRA Adaptation (PadChest, N=50000) ---
+  LoRA (PadChest N=50000) -> Eval CheXpert | AUROC: 0.8102 (Δ: -0.0182) | BAcc: 0.7632
+  LoRA (PadChest N=50000) -> Eval NIH      | AUROC: 0.7249 (Δ: -0.0120) | BAcc: 0.6794
+  LoRA (PadChest N=50000) -> Eval PadChest | AUROC: 0.8127 (Δ: -0.0219) | BAcc: 0.7600
+
+[Completed PadChest N=50000 in 55.8 min | Total elapsed: 383.9 min]
+
+==========================================================================================
+FINAL CROSS-DOMAIN SAMPLE EFFICIENCY MATRIX (MACRO AUROC)
+==========================================================================================
+Eval_Domain                            CheXpert     NIH  PadChest
+Adapt_Domain Cohort_Size Method                                  
+NIH          500         Linear Probe    0.6629  0.6720    0.7315
+                         LoRA            0.8288  0.7371    0.8348
+             1000        Linear Probe    0.7120  0.7010    0.7464
+                         LoRA            0.8284  0.7369    0.8347
+             2500        Linear Probe    0.7712  0.7699    0.8242
+                         LoRA            0.8284  0.7370    0.8347
+             5000        Linear Probe    0.7725  0.7757    0.8274
+                         LoRA            0.8269  0.7424    0.8317
+             10000       Linear Probe    0.7756  0.7800    0.8346
+                         LoRA            0.8235  0.7505    0.8320
+             25000       Linear Probe    0.7697  0.7898    0.8264
+                         LoRA            0.8248  0.7532    0.8246
+             50000       Linear Probe    0.7658  0.7922    0.8264
+                         LoRA            0.8197  0.7512    0.8190
+None         0           Zero-Shot       0.8284  0.7369    0.8346
+PadChest     500         Linear Probe    0.7664  0.7162    0.8285
+                         LoRA            0.8283  0.7369    0.8347
+             1000        Linear Probe    0.7777  0.7040    0.8340
+                         LoRA            0.8284  0.7369    0.8347
+             2500        Linear Probe    0.8145  0.7451    0.8493
+                         LoRA            0.8319  0.7361    0.8396
+             5000        Linear Probe    0.7937  0.7545    0.8542
+                         LoRA            0.8298  0.7349    0.8408
+             10000       Linear Probe    0.8022  0.7543    0.8589
+                         LoRA            0.8207  0.7314    0.8332
+             25000       Linear Probe    0.8058  0.7623    0.8624
+                         LoRA            0.8145  0.7292    0.8162
+             50000       Linear Probe    0.8194  0.7645    0.8664
+                         LoRA            0.8102  0.7249    0.8127
+
+Saved full results (including per-pathology AUROCs & Δ AUROC) to: /home/ubuntu/cxr_project/experiments/full_cross_domain_sweep/cross_domain_sweep_results.csv

@@ -25,7 +25,7 @@ def parse_args():
     parser.add_argument("--data_dir", type=str, default=os.path.expanduser("~/cxr_project/data/nih"))
     parser.add_argument("--test_csv", type=str, default=os.path.expanduser("~/cxr_project/data/nih/nih_test_split_20k.csv"))
     parser.add_argument("--output_dir", type=str, default=os.path.expanduser("~/cxr_project/experiments/efficiency_sweep"))
-    parser.add_argument("--sizes", nargs="+", type=int, default=[500, 1000, 2500, 5000, 10000])
+    parser.add_argument("--sizes", nargs="+", type=int, default=[500, 1000, 2500, 5000, 10000, 25000, 50000])
     parser.add_argument("--epochs", type=int, default=12)
     parser.add_argument("--patience", type=int, default=3)
     parser.add_argument("--batch_size", type=int, default=32)

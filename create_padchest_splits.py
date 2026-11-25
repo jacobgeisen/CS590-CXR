@@ -1,102 +1,103 @@
 #!/usr/bin/env python3
 """
 create_padchest_splits.py
-Generates patient-disjoint 10k adaptation and 20k test splits for PadChest.
-Ensures:
-  1. Frontal projection filtering (PA / AP).
-  2. Physical file verification against disk.
-  3. Zero patient overlap between 10k adapt and 20k test splits.
+Generates patient-disjoint PadChest test (20k) and nested adaptation splits
+(500, 1000, 2500, 5000, 10000, 25000, 50000) for PA/AP frontal views.
 """
 
 import os
-import argparse
-import pandas as pd
 import numpy as np
+import pandas as pd
 
-def parse_args():
-    parser = argparse.ArgumentParser(description="Create PadChest Adaptation and Test Splits")
-    parser.add_argument("--padchest_csv", type=str,
-                        default=os.path.expanduser("~/cxr_project/data/padchest/PADCHEST_chest_x_ray_images_labels_160K_01.02.19.csv"))
-    parser.add_argument("--padchest_img_dir", type=str,
-                        default=os.path.expanduser("~/cxr_project/data/padchest/images"))
-    parser.add_argument("--output_dir", type=str,
-                        default=os.path.expanduser("~/cxr_project/data/padchest"))
-    parser.add_argument("--adapt_count", type=int, default=10000)
-    parser.add_argument("--test_count", type=int, default=20000)
-    parser.add_argument("--seed", type=int, default=42)
-    return parser.parse_args()
+BASE_DIR = os.path.expanduser("~/cxr_project/data/padchest")
+IMG_DIR = os.path.join(BASE_DIR, "images")
+MASTER_CSV = os.path.join(BASE_DIR, "PADCHEST_chest_x_ray_images_labels_160K_01.02.19.csv")
+
+TEST_TARGET = 20000
+MILESTONES = [500, 1000, 2500, 5000, 10000, 25000, 50000]
+
 
 def main():
-    args = parse_args()
-    print(f"Loading master PadChest CSV: {args.padchest_csv}")
-    df = pd.read_csv(args.padchest_csv, low_memory=False)
-    print(f"Total raw records in master CSV: {len(df):,}")
+    existing_files = set(os.listdir(IMG_DIR))
+    print(f"Found {len(existing_files):,} image files in {IMG_DIR}")
 
-    # 1. Filter Frontal Projections (PA and AP variants)
-    frontal_views = ["PA", "AP", "AP_horizontal"]
-    df_frontal = df[df["Projection"].isin(frontal_views)].copy()
-    print(f"Frontal projection records: {len(df_frontal):,}")
+    df = pd.read_csv(MASTER_CSV, low_memory=False)
+    print(f"Loaded master CSV: {len(df):,} rows")
 
-    # 2. Verify Physical File Existence on Disk
-    print(f"Verifying image file existence in: {args.padchest_img_dir}...")
-    existing_files = set(os.listdir(args.padchest_img_dir))
-    
-    df_available = df_frontal[df_frontal["ImageID"].isin(existing_files)].copy()
-    print(f"Images verified on disk: {len(df_available):,} across {df_available['PatientID'].nunique():,} patients")
+    # Filter to frontal PA/AP projections with valid Labels, PatientID, and on-disk image file
+    frontal_df = df[
+        (df["Projection"].isin(["PA", "AP"])) &
+        (df["ImageID"].isin(existing_files)) &
+        (df["Labels"].notna()) &
+        (df["PatientID"].notna())
+    ].copy()
 
-    total_needed = args.adapt_count + args.test_count
-    if len(df_available) < total_needed:
-        raise ValueError(
-            f"Not enough verified frontal images! Needed {total_needed:,}, but only found {len(df_available):,} on disk."
-        )
+    frontal_df["PatientID"] = frontal_df["PatientID"].astype(str)
+    print(
+        f"Valid frontal (PA/AP) pool on disk: {len(frontal_df):,} scans "
+        f"across {frontal_df['PatientID'].nunique():,} unique patients"
+    )
 
-    # 3. Patient-Disjoint Sampling
-    np.random.seed(args.seed)
-    unique_patients = df_available["PatientID"].unique()
-    np.random.shuffle(unique_patients)
+    # Shuffle patients deterministically
+    np.random.seed(42)
+    unique_pids = frontal_df["PatientID"].unique()
+    np.random.shuffle(unique_pids)
 
-    test_dfs, adapt_dfs = [], []
-    test_count, adapt_count = 0, 0
-    test_patient_set = set()
+    patient_groups = dict(tuple(frontal_df.groupby("PatientID")))
 
-    for pid in unique_patients:
-        patient_scans = df_available[df_available["PatientID"] == pid]
-        if test_count < args.test_count:
-            test_dfs.append(patient_scans)
-            test_count += len(patient_scans)
-            test_patient_set.add(pid)
-        elif adapt_count < args.adapt_count:
-            adapt_dfs.append(patient_scans)
-            adapt_count += len(patient_scans)
-        else:
+    # 1. Carve out patient-disjoint 20k test split first
+    test_chunks = []
+    test_count = 0
+    test_pids = set()
+
+    for pid in unique_pids:
+        grp = patient_groups[pid]
+        test_chunks.append(grp)
+        test_pids.add(pid)
+        test_count += len(grp)
+        if test_count >= TEST_TARGET:
             break
 
-    df_test = pd.concat(test_dfs, ignore_index=True).iloc[:args.test_count].reset_index(drop=True)
-    df_adapt = pd.concat(adapt_dfs, ignore_index=True).iloc[:args.adapt_count].reset_index(drop=True)
+    test_df = pd.concat(test_chunks, ignore_index=True).iloc[:TEST_TARGET].reset_index(drop=True)
+    test_out = os.path.join(BASE_DIR, "padchest_test_split_20k.csv")
+    test_df.to_csv(test_out, index=False)
+    print(
+        f"\nSaved Test Split  -> {len(test_df):>5} scans | "
+        f"{test_df['PatientID'].nunique():>5} patients | {test_out}"
+    )
 
-    # 4. Strict Overlap Audit
-    final_test_patients = set(df_test["PatientID"].unique())
-    final_adapt_patients = set(df_adapt["PatientID"].unique())
-    patient_overlap = final_test_patients.intersection(final_adapt_patients)
+    # 2. Build nested patient-disjoint adaptation splits from remaining patients
+    remaining_pids = [pid for pid in unique_pids if pid not in test_pids]
+    adapt_chunks = []
+    current_count = 0
+    splits = {}
 
-    print("\n" + "=" * 60)
-    print("PADCHEST SPLIT SUMMARY")
-    print("=" * 60)
-    print(f"Adaptation Split: {len(df_adapt):,} scans ({len(final_adapt_patients):,} patients)")
-    print(f"Test Split:       {len(df_test):,} scans ({len(final_test_patients):,} patients)")
-    print(f"Patient Overlap:  {len(patient_overlap)} (Must be 0)")
-    assert len(patient_overlap) == 0, "CRITICAL ERROR: Patient leakage detected between Adapt and Test sets!"
+    for pid in remaining_pids:
+        grp = patient_groups[pid]
+        adapt_chunks.append(grp)
+        current_count += len(grp)
 
-    # 5. Save Outputs
-    os.makedirs(args.output_dir, exist_ok=True)
-    adapt_path = os.path.join(args.output_dir, "pc_adapt_split_10k.csv")
-    test_path = os.path.join(args.output_dir, "pc_test_split_20k.csv")
+        for m in MILESTONES:
+            if current_count >= m and m not in splits:
+                splits[m] = pd.concat(adapt_chunks, ignore_index=True).iloc[:m].reset_index(drop=True)
 
-    df_adapt.to_csv(adapt_path, index=False)
-    df_test.to_csv(test_path, index=False)
+        if len(splits) == len(MILESTONES):
+            break
 
-    print(f"\nSaved Adaptation Split -> {adapt_path}")
-    print(f"Saved Test Split       -> {test_path}")
+    print("\n--- Adaptation Splits Summary ---")
+    for m in MILESTONES:
+        if m not in splits:
+            print(f"WARNING: Only collected {current_count:,} scans (short of {m:,}).")
+            continue
+        split_df = splits[m]
+        overlap = len(set(split_df["PatientID"]).intersection(test_pids))
+        out_path = os.path.join(BASE_DIR, f"padchest_adapt_split_{m}.csv")
+        split_df.to_csv(out_path, index=False)
+        print(
+            f"Split {m:>5} -> {len(split_df):>5} scans | "
+            f"{split_df['PatientID'].nunique():>5} patients | Test Overlap: {overlap}"
+        )
+
 
 if __name__ == "__main__":
     main()
